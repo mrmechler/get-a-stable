@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1411" />
+  <meta
+    name="description"
+    content="Save a Bronco. Get a stable. Michael Mechler can help you find an Austin-area home with the garage, workshop, acreage, or parking space you need."
+  />
+
+  <title>Save a Bronco. Get a Stable.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --ink: #0d1411;
+      --green: #203b31;
+      --cream: #f4f0e6;
+      --white: #ffffff;
+      --muted: #b9c1bc;
+      --line: rgba(255, 255, 255, 0.16);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--white);
+      background: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .page-shell {
+      min-height: 100svh;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .page-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+    }
+
+    .page-shell::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 58vw;
+      height: 58vw;
+      min-width: 650px;
+      min-height: 650px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 50%;
+      right: -25vw;
+      top: -18vw;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(460px, 1.08fr);
+      gap: 34px;
+      align-items: center;
+      min-height: 100svh;
+      padding: 62px 0 68px;
+    }
+
+    .campaign-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 24px;
+      color: var(--cream);
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .campaign-line::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 36px;
+      height: 2px;
+      background: var(--cream);
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: clamp(4rem, 7.3vw, 7.4rem);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 0.86;
+      text-wrap: balance;
+    }
+
+    h1 .solid,
+    h1 .outline {
+      display: block;
+    }
+
+    h1 .outline {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.76);
+      text-stroke: 1.5px rgba(255, 255, 255, 0.76);
+    }
+
+    .intro {
+      max-width: 600px;
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.35vw, 1.16rem);
+      line-height: 1.7;
+    }
+
+    .intro strong {
+      color: var(--white);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      min-height: 58px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 24px;
+      border: 1px solid transparent;
+      font-size: 0.83rem;
+      font-weight: 800;
+      letter-spacing: 0.085em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition:
+        transform 0.18s ease,
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button:focus-visible,
+    .quick-link:focus-visible,
+    .footer-links a:focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 4px;
+    }
+
+    .button-primary {
+      color: var(--ink);
+      background: var(--cream);
+    }
+
+    .button-primary:hover {
+      background: var(--white);
+    }
+
+    .button-secondary {
+      color: var(--white);
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .button-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .quick-label {
+      margin: 34px 0 12px;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-link {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      color: #dce2de;
+      background: transparent;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease;
+    }
+
+    .quick-link:hover {
+      border-color: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .vehicle-stage {
+      position: relative;
+      min-height: 620px;
+      display: grid;
+      place-items: center;
+    }
+
+    .vehicle-stage::before {
+      content: "";
+      position: absolute;
+      width: 84%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: var(--shadow);
+    }
+
+    .vehicle-stage::after {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 5%;
+      bottom: 15%;
+      height: 9%;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.6);
+      filter: blur(20px);
+      transform: rotate(-2deg);
+    }
+
+    .bronco {
+      position: relative;
+      z-index: 1;
+      width: 124%;
+      max-width: none;
+      height: auto;
+      transform: translateX(-4%);
+      filter: drop-shadow(0 25px 24px rgba(0, 0, 0, 0.35));
+    }
+
+    .photo-note {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 7%;
+      max-width: 245px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--cream);
+      color: #d7ddd9;
+      background: rgba(13, 20, 17, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .photo-note strong {
+      color: var(--white);
+    }
+
+    .utility-strip {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.018);
+    }
+
+    .utility-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .utility-item {
+      padding: 24px 26px;
+      border-right: 1px solid var(--line);
+    }
+
+    .utility-item:last-child {
+      border-right: 0;
+    }
+
+    .utility-number {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--cream);
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .utility-copy {
+      color: var(--muted);
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 30px 0 38px;
+      color: #89928c;
+      font-size: 0.72rem;
+      line-height: 1.6;
+    }
+
+    .footer-name {
+      color: #c7cdc9;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px 18px;
+    }
+
+    .footer-links a {
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 70px;
+      }
+
+      .copy {
+        max-width: 760px;
+      }
+
+      h1 {
+        font-size: clamp(4.7rem, 13vw, 7rem);
+      }
+
+      .vehicle-stage {
+        min-height: 560px;
+        margin-top: -20px;
+      }
+
+      .bronco {
+        width: min(112%, 920px);
+        transform: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .wrap {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .hero {
+        padding: 44px 0 40px;
+        gap: 10px;
+      }
+
+      .campaign-line {
+        align-items: flex-start;
+        margin-bottom: 20px;
+        font-size: 0.69rem;
+        letter-spacing: 0.15em;
+      }
+
+      .campaign-line::before {
+        margin-top: 0.4em;
+        width: 28px;
+      }
+
+      h1 {
+        font-size: clamp(3.9rem, 20vw, 5.8rem);
+        line-height: 0.88;
+      }
+
+      h1 .outline {
+        -webkit-text-stroke-width: 1.2px;
+      }
+
+      .intro {
+        margin-top: 20px;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .quick-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .quick-link {
+        min-height: 44px;
+      }
+
+      .vehicle-stage {
+        min-height: 390px;
+        margin-top: 4px;
+      }
+
+      .vehicle-stage::before {
+        width: 92%;
+      }
+
+      .bronco {
+        width: 118%;
+      }
+
+      .photo-note {
+        right: 0;
+        bottom: 2%;
+        max-width: 220px;
+        font-size: 0.72rem;
+      }
+
+      .utility-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .utility-item {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .utility-item:last-child {
+        border-bottom: 0;
+      }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-links {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-shell">
+    <div class="wrap">
+      <main class="hero">
+        <section class="copy" aria-labelledby="page-title">
+          <p class="campaign-line">Save a Bronco. Get a stable.</p>
+
+          <h1 id="page-title">
+            <span class="solid">Sorry, the Bronco’s</span>
+            <span class="outline">not for sale.</span>
+          </h1>
+
+          <p class="intro">
+            But I can help you find a home with a garage for one. Whether you need room for a classic, a boat, an RV, a workshop—or just more space—<strong>let’s find the property that fits what you love.</strong>
+          </p>
+
+          <div class="actions">
+            <a
+              class="button button-primary"
+              href="sms:+15129372696?body=Hey%20Michael%20%E2%80%94%20I%20scanned%20the%20Bronco%20QR%20code.%20I%E2%80%99m%20looking%20for%20a%20home%20with%20room%20for%20________%20in%20________."
+              aria-label="Text Michael about finding a property"
+            >
+              Find My Garage →
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="tel:+15129372696"
+              aria-label="Call Michael Mechler"
+            >
+              Call Michael
+            </a>
+          </div>
+
+          <p class="quick-label">What do you need room for?</p>
+
+          <div class="quick-links" aria-label="Quick text options">
+            <button class="quick-link" type="button" data-need="a 2+ car garage">
+              2+ Car Garage
+            </button>
+
+            <button class="quick-link" type="button" data-need="a detached workshop or shop">
+              Workshop / Shop
+            </button>
+
+            <button class="quick-link" type="button" data-need="acreage and room for toys">
+              Acreage
+            </button>
+
+            <button class="quick-link" type="button" data-need="RV or boat parking">
+              RV / Boat Parking
+            </button>
+          </div>
+        </section>
+
+        <section class="vehicle-stage" aria-label="Classic Ford Bronco">
+          <img
+            class="bronco"
+            src="assets/bronco.png"
+            alt="Dark green classic Ford Bronco with a white roof"
+          />
+
+          <div class="photo-note">
+            <strong>Yes, it belongs to Will.</strong><br />
+            No, he is not selling it. It has simply been parked here long enough to earn a marketing job.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <section class="utility-strip" aria-label="Property search specialties">
+      <div class="wrap utility-inner">
+        <div class="utility-item">
+          <span class="utility-number">GARAGES</span>
+          <span class="utility-copy">Attached, detached, oversized, tandem, or collector-ready.</span>
+        </div>
+
+        <div class="utility-item">
+          <span class="utility-number">LAND + SHOPS</span>
+          <span class="utility-copy">Acreage, workshops, storage buildings, and fewer limitations.</span>
+        </div>
+
+        <div class="utility-item">
+          <span class="utility-number">AUSTIN AREA</span>
+          <span class="utility-copy">City homes, Hill Country properties, and everything in between.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <footer>
+        <div>
+          <div class="footer-name">Michael Mechler | Broker Associate</div>
+          Douglas Elliman Real Estate<br />
+          © <span id="year"></span> ATXRealEstate.com
+        </div>
+
+        <div class="footer-links">
+          <a
+            href="https://southaustin.com/information-about-brokerage-services.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            Information About Brokerage Services
+          </a>
+
+          <a
+            href="https://southaustin.com/consumer-protection-notice.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            Consumer Protection Notice
+          </a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const phone = "+15129372696";
+    const year = document.getElementById("year");
+
+    if (year) {
+      year.textContent = new Date().getFullYear();
+    }
+
+    document.querySelectorAll("[data-need]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const need = button.dataset.need;
+        const message = `Hey Michael — I scanned the Bronco QR code. I'm looking for a home with ${need}.`;
+        window.location.href = `sms:${phone}?body=${encodeURIComponent(message)}`;
+      });
+    });
+  </script>
+</body>
+</html>
